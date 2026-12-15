@@ -1,0 +1,328 @@
+1A. Chat Module
+
+<html><body>
+<style>#c{border:1px solid;height:200px;width:250px;overflow:auto}</style>
+<h3>Chat</h3><div id="c"></div>
+<input id="m"><button onclick="send()">Send</button>
+<script>
+const g = id => document.getElementById(id);
+function send(){
+  if(g("m").value){ g("c").innerHTML += "<p>"+g("m").value+"</p>"; g("m").value=""; }
+}
+</script></body></html>
+
+1B. Static Webpage (8 lines)
+<html><body>
+<h1>My Website</h1>
+<nav><a href="#a">About</a> | <a href="#s">Services</a> | <a href="#c">Contact</a></nav>
+<h2 id="a">About</h2><p>Quality services.</p>
+<h2 id="s">Services</h2><ul><li>Web Design</li><li>App Dev</li></ul>
+<h2 id="c">Contact</h2><p>info@example.com</p>
+<footer>&copy; 2026 My Website</footer>
+</body></html>
+
+1C. Website with HTML + CSS + JS (10 lines)
+
+<html><body>
+<style>body{font-family:Arial} h1{background:green;color:white;padding:10px}</style>
+<h1>Rose Medical Clinic</h1>
+<h3>Services</h3><ul><li>Checkup</li><li>Cardiology</li></ul>
+<h3>Contact</h3>
+<form onsubmit="event.preventDefault(); alert('Thanks ' + this.u.value)">
+  <input name="u" placeholder="Name" required>
+  <input placeholder="Message" required>
+  <button>Submit</button>
+</form></body></html>
+--------------------------------------------------------
+2. Project Management Dashboard (16 lines)
+
+<html><body>
+<h3>Project Dashboard</h3>
+<input id="t" placeholder="Task"><button onclick="add()">Add</button>
+<ul id="l"></ul>
+<script>
+let tasks = [{n:"Design UI", s:"Pending"}];
+const g = id => document.getElementById(id);
+function add(){ tasks.push({n:g("t").value, s:"Pending"}); g("t").value=""; show(); }
+function set(i, s){ tasks[i].s = s; show(); }
+function show(){
+  g("l").innerHTML = tasks.map((x,i) => `<li>${x.n} - <b>${x.s}</b>
+    <button onclick="set(${i},'Pending')">Pending</button>
+    <button onclick="set(${i},'InProgress')">InProgress</button>
+    <button onclick="set(${i},'Completed')">Completed</button></li>`).join("");
+}
+show();
+</script></body></html>
+-------------------------------------------------
+4. Product Catalog Management (14 lines)
+
+<html><body>
+<h3>Product Catalog</h3>
+<input id="n" placeholder="Name"><input id="c" placeholder="Category"><input id="p" placeholder="Price">
+<button onclick="add()">Add</button><ul id="l"></ul>
+<script>
+let list = [{n:"Pen", c:"Stationery", p:10}];
+const g = id => document.getElementById(id);
+function add(){ list.push({n:g("n").value, c:g("c").value, p:g("p").value}); show(); }
+function del(i){ list.splice(i,1); show(); }
+function show(){
+  g("l").innerHTML = list.map((x,i) => `<li>${x.n} | ${x.c} | Rs.${x.p} <button onclick="del(${i})">Delete</button></li>`).join("");
+}
+show();
+</script></body></html>
+--------------------------------------------------------------
+5. Leave Management System — Events & Timers (18 lines)
+
+<html><body>
+<h3>Leave Management</h3><p id="clk"></p>
+<select id="t" onchange="show()"><option value="casual">Casual</option><option value="medical">Medical</option></select>
+<input id="d" type="number" placeholder="Days"><button onclick="apply()">Apply</button>
+<h4 id="bal"></h4><p id="msg"></p>
+<script>
+let lv = {casual: 10, medical: 12};
+const g = id => document.getElementById(id);
+const show = () => g("bal").innerText = `Casual: ${lv.casual} | Medical: ${lv.medical}`;
+function apply(){
+  let t = g("t").value, d = +g("d").value;
+  if(d > 0 && d <= lv[t]){ lv[t] -= d; g("msg").innerText = "Applied!"; show(); }
+  else g("msg").innerText = "Invalid!";
+  setTimeout(() => g("msg").innerText = "", 3000);
+}
+setInterval(() => g("clk").innerText = new Date().toLocaleTimeString(), 1000);
+show();
+</script></body></html>
+------------------------------------
+--------------------------------------------
+
+Group 2: TypeScript & React (1 Tiny File Each)
+7. Calculator using TypeScript
+Run tsc calc.ts to generate calc.js, then double-click index.html.   
+
+calc.ts (6 lines)
+
+TypeScriptfunction 
+
+calc(op: string): void {
+  const a: number = +(document.getElementById("a") as HTMLInputElement).value;
+  const b: number = +(document.getElementById("b") as HTMLInputElement).value;
+  let r: number = op=="+" ? a+b : op=="-" ? a-b : op=="*" ? a*b : a/b;
+  document.getElementById("res")!.innerText = "Result: " + r;
+}
+
+index.html 
+(8 lines)
+
+HTML<html><body>
+<h3>TS Calculator</h3>
+<input id="a" type="number"><input id="b" type="number"><br>
+<button onclick="calc('+')">+</button><button onclick="calc('-')">-</button>
+<button onclick="calc('*')">*</button><button onclick="calc('/')">/</button>
+<h3 id="res"></h3><script src="calc.js"></script>
+</body></html>
+
+-----------------------------------------------------
+8A. Voting App — React (src/App.js, 13 lines)
+
+Tip: Check if a React app folder already exists on the lab PC before running npx create-react-app—just overwrite its src/App.js and run npm start.
+
+import { useState } from "react";
+export default function App() {
+  const [v, setV] = useState({ React: 0, Angular: 0, Vue: 0 });
+  return (
+    <div>
+      <h2>Voting App</h2>
+      {Object.keys(v).map(k => (
+        <p key={k}><button onClick={() => setV({ ...v, [k]: v[k] + 1 })}>{k}</button> {v[k]}</p>
+      ))}
+    </div>
+  );
+}
+
+8B. Login Component — React (src/App.js, 15 lines)
+Test with admin / 1234.
+
+import { useState } from "react";
+export default function App() {
+  const [u, setU] = useState(""), [p, setP] = useState(""), [m, setM] = useState("");
+  const login = e => {
+    e.preventDefault();
+    setM(u === "admin" && p === "1234" ? "Login Success!" : "Invalid!");
+  };
+  return (
+    <form onSubmit={login}>
+      <h2>Login</h2>
+      <input placeholder="User" onChange={e => setU(e.target.value)} /><br />
+      <input type="password" placeholder="Pass" onChange={e => setP(e.target.value)} /><br />
+      <button>Login</button><p>{m}</p>
+    </form>
+  );
+}
+
+-----------------------------------------------------------
+---------------------------------------------------------
+
+Group 3: Node.js + Express (All 4 Use the Exact Same Skeleton)
+For 3, 6, 11, and 12, always create a folder with server.js and a public folder containing index.html, then run:
+npm init -y → npm i express → node server.js.
+--------------------------------------------------
+3. Classifieds App (Node.js)
+server.js (7 lines)
+
+const express = require("express"), app = express();
+app.use(express.json(), express.static("public"));
+let items = [{ name: "Laptop", price: 500 }];
+app.get("/items", (req, res) => res.json(items));
+app.post("/items", (req, res) => { items.push(req.body); res.json(items); });
+app.listen(3000, () => console.log("http://localhost:3000"));
+
+public/index.html (13 lines)
+
+<html><body>
+<h3>Classifieds</h3>
+<input id="n" placeholder="Name"><input id="p" placeholder="Price">
+<button onclick="sell()">Sell</button><ul id="l"></ul>
+<script>
+const g = id => document.getElementById(id);
+const show = d => g("l").innerHTML = d.map(x => `<li>${x.name} - Rs.${x.price} <button onclick="alert('Bought!')">Buy</button></li>`).join("");
+function sell(){
+  fetch("/items",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({name:g("n").value, price:g("p").value})}).then(r=>r.json()).then(show);
+}
+fetch("/items").then(r=>r.json()).then(show);
+</script></body></html>
+--------------------------------------------------
+6. Content Management System (CMS)
+Same as Program 3, just adds 1 DELETE route.
+
+server.js (8 lines)
+
+const express = require("express"), app = express();
+app.use(express.json(), express.static("public"));
+let posts = [], id = 1;
+app.get("/posts", (req, res) => res.json(posts));
+app.post("/posts", (req, res) => { posts.push({ id: id++, ...req.body }); res.json(posts); });
+app.delete("/posts/:id", (req, res) => { posts = posts.filter(p => p.id != req.params.id); res.json(posts); });
+app.listen(3000, () => console.log("http://localhost:3000"));
+
+public/index.html (14 lines)
+
+<html><body>
+<h3>CMS</h3>
+<input id="t" placeholder="Title"><input id="b" placeholder="Body">
+<button onclick="add()">Add</button><div id="l"></div>
+<script>
+const g = id => document.getElementById(id);
+const show = d => g("l").innerHTML = d.map(p => `<h4>${p.title}</h4><p>${p.body}</p><button onclick="del(${p.id})">Delete</button><hr>`).join("");
+function add(){
+  fetch("/posts",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({title:g("t").value, body:g("b").value})}).then(r=>r.json()).then(show);
+}
+const del = id => fetch("/posts/"+id,{method:"DELETE"}).then(r=>r.json()).then(show);
+fetch("/posts").then(r=>r.json()).then(show);
+</script></body></html>
+-----------------------------------------------------
+11. Micro Blogging App (Mini Twitter)
+Demo: change User to bob and Post → change User back to alice and click Refresh (alice follows bob by default).   
+
+server.js (12 lines)
+
+const express = require("express"), app = express();
+app.use(express.json(), express.static("public"));
+let posts = [], follows = { alice: ["bob"] };
+app.post("/post", (req, res) => { posts.unshift(req.body); res.json({ ok: 1 }); });
+app.post("/follow", (req, res) => {
+  const { user, target } = req.body;
+  follows[user] = [...(follows[user] || []), target];
+  res.json({ ok: 1 });
+});
+app.get("/feed/:u", (req, res) => {
+  const f = follows[req.params.u] || [];
+  res.json(posts.filter(p => p.user == req.params.u || f.includes(p.user)));
+});
+app.listen(3000, () => console.log("http://localhost:3000"));
+
+public/index.html (15 lines)
+
+<html><body>
+<h3>Mini Twitter</h3>
+User: <input id="u" value="alice"><br>
+<input id="t" placeholder="Tweet"><button onclick="go('/post',{user:g('u').value,text:g('t').value})">Post</button><br>
+<input id="f" placeholder="Follow"><button onclick="go('/follow',{user:g('u').value,target:g('f').value})">Follow</button>
+<h4>Feed <button onclick="feed()">Refresh</button></h4><ul id="l"></ul>
+<script>
+const g = id => document.getElementById(id);
+const go = (url, data) => fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)}).then(feed);
+function feed(){
+  fetch("/feed/"+g("u").value).then(r=>r.json()).then(d =>
+    g("l").innerHTML = d.map(p => `<li><b>@${p.user}</b>: ${p.text}</li>`).join(""));
+}
+feed();
+</script></body></html>
+----------------------------------------------------
+12. Portfolio Website (Front-end + Back-end)
+server.js (6 lines)
+
+const express = require("express"), app = express();
+app.use(express.json(), express.static("public"));
+let msgs = [];
+app.post("/contact", (req, res) => { msgs.push(req.body); res.json({ msg: "Thanks " + req.body.name }); });
+app.get("/messages", (req, res) => res.json(msgs));
+app.listen(3000, () => console.log("http://localhost:3000"));
+
+public/index.html (15 lines)
+
+<html><body>
+<h1>Abhishek</h1><p>CSE Student | Full Stack Developer</p>
+<h3>Skills</h3><p>HTML, CSS, JS, React, Node.js, MongoDB</p>
+<h3>Projects</h3><p>Mini Twitter, Leave Management System</p>
+<h3>Contact</h3>
+<input id="n" placeholder="Name"><input id="e" placeholder="Email"><input id="m" placeholder="Message">
+<button onclick="send()">Send</button><p id="r"></p>
+<script>
+const g = id => document.getElementById(id);
+function send(){
+  fetch("/contact",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({name:g("n").value, email:g("e").value, msg:g("m").value})})
+    .then(r=>r.json()).then(d => g("r").innerText = d.msg);
+}
+</script></body></html>
+
+-----------------------------------------------
+-----------------------------------------------
+
+Group 4: Express + MongoDB (Memorize ONE 10-Line File for BOTH 9 & 10)
+
+Run: npm init -y → npm i express mongoose → node server.js, then test in Postman / Thunder Client (Body → raw → JSON).
+
+9. CRUD Operations (server.js, 10 lines)
+
+const express = require("express"), mongoose = require("mongoose"), app = express();
+app.use(express.json());
+mongoose.connect("mongodb://127.0.0.1:27017/college");
+const S = mongoose.model("Student", { name: String, roll: Number });
+
+app.post("/students", async (req, res) => res.json(await S.create(req.body)));
+app.get("/students", async (req, res) => res.json(await S.find()));
+app.put("/students/:id", async (req, res) => res.json(await S.findByIdAndUpdate(req.params.id, req.body, { new: true })));
+app.delete("/students/:id", async (req, res) => { await S.findByIdAndDelete(req.params.id); res.json({ msg: "Deleted" }); });
+app.listen(3000, () => console.log("Running on 3000"));
+
+Postman test: POST http://localhost:3000/students with {"name":"Ravi","roll":1} → copy the _id from the response to test PUT and DELETE at /students/<id>.
+-------------------------------------
+10. REST API (server.js, 11 lines)
+
+Exact same code as Program 9—just swap college → library, Student → Book, /students → /books, and add the 1-line GET /books/:id:
+
+const express = require("express"), mongoose = require("mongoose"), app = express();
+app.use(express.json());
+mongoose.connect("mongodb://127.0.0.1:27017/library");
+const B = mongoose.model("Book", { title: String, author: String });
+
+app.post("/books", async (req, res) => res.status(201).json(await B.create(req.body)));
+app.get("/books", async (req, res) => res.json(await B.find()));
+app.get("/books/:id", async (req, res) => res.json(await B.findById(req.params.id)));
+app.put("/books/:id", async (req, res) => res.json(await B.findByIdAndUpdate(req.params.id, req.body, { new: true })));
+app.delete("/books/:id", async (req, res) => { await B.findByIdAndDelete(req.params.id); res.json({ msg: "Deleted" }); });
+app.listen(3000, () => console.log("Running on 3000"));
+
+Postman test: POST http://localhost:3000/books with {"title":"Wings of Fire","author":"Kalam"}.
